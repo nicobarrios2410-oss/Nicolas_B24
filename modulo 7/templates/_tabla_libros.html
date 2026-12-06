@@ -1,0 +1,36 @@
+{# Fragmento reutilizable. Espera la variable `libros` (lista de filas). #}
+<div class="tabla-envoltorio">
+  <table class="tabla">
+    <thead>
+      <tr>
+        <th>Título</th>
+        <th>Autor</th>
+        <th>Año</th>
+        <th>Género</th>
+        <th>Estado</th>
+        <th><span class="solo-lectores">Acciones</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for libro in libros %}
+      <tr>
+        <td class="tabla__titulo">{{ libro.titulo }}</td>
+        <td>{{ libro.autor }}</td>
+        <td>{{ libro.anio if libro.anio else '—' }}</td>
+        <td>{{ libro.genero or '—' }}</td>
+        <td>
+          {% if libro.leido %}
+            <span class="etiqueta etiqueta--leido">Leído</span>
+          {% else %}
+            <span class="etiqueta etiqueta--pendiente">Por leer</span>
+          {% endif %}
+        </td>
+        <td class="tabla__acciones">
+          <a href="{{ url_for('editar', libro_id=libro.id) }}">Editar</a>
+          <a class="peligro" href="{{ url_for('eliminar', libro_id=libro.id) }}">Eliminar</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block titulo %}Mis libros{% endblock %}
+
+{% block contenido %}
+<div class="encabezado">
+  <h1>Mis libros</h1>
+  <a class="boton" href="{{ url_for('nuevo') }}">Agregar libro</a>
+</div>
+
+{% if libros %}
+  <p class="resumen">
+    {{ libros|length }} {{ 'libro' if libros|length == 1 else 'libros' }},
+    {{ libros|selectattr('leido')|list|length }} leídos.
+  </p>
+  {% include "_tabla_libros.html" %}
+{% else %}
+  <div class="vacio">
+    <h2>Tu biblioteca está vacía</h2>
+    <p>Agrega tu primer libro para empezar a llevar el registro.</p>
+    <a class="boton" href="{{ url_for('nuevo') }}">Agregar libro</a>
+  </div>
+{% endif %}
+{% endblock %}

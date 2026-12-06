@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block titulo %}No encontrado{% endblock %}
+
+{% block contenido %}
+<div class="vacio">
+  <h1>No encontramos esa página</h1>
+  <p>Puede que el libro ya no exista o que el enlace sea incorrecto.</p>
+  <a class="boton" href="{{ url_for('index') }}">Volver a mis libros</a>
+</div>
+{% endblock %}

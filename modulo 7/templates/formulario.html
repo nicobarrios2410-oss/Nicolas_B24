@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block titulo %}{{ 'Editar libro' if editando else 'Agregar libro' }}{% endblock %}
+
+{% block contenido %}
+<h1>{{ 'Editar libro' if editando else 'Agregar libro' }}</h1>
+
+{# Un solo formulario para crear y editar: los valores vienen de `libro` (o vacíos) #}
+<form class="formulario" method="post"
+      action="{{ url_for('editar', libro_id=libro.id) if editando else url_for('nuevo') }}">
+
+  <label for="titulo">Título</label>
+  <input type="text" id="titulo" name="titulo" required maxlength="200"
+         value="{{ libro.titulo if libro else '' }}">
+
+  <label for="autor">Autor</label>
+  <input type="text" id="autor" name="autor" required maxlength="120"
+         value="{{ libro.autor if libro else '' }}">
+
+  <div class="fila">
+    <div>
+      <label for="anio">Año de publicación</label>
+      <input type="number" id="anio" name="anio" min="1" max="{{ anio_actual }}"
+             value="{{ libro.anio if libro and libro.anio else '' }}">
+    </div>
+    <div>
+      <label for="genero">Género</label>
+      <input type="text" id="genero" name="genero" maxlength="60" list="generos"
+             value="{{ libro.genero if libro and libro.genero else '' }}">
+      <datalist id="generos">
+        {% for g in ['Novela', 'Cuento', 'Ensayo', 'Poesía', 'Ciencia ficción', 'Historia', 'Biografía', 'Técnico'] %}
+          <option value="{{ g }}">
+        {% endfor %}
+      </datalist>
+    </div>
+  </div>
+
+  <label class="casilla">
+    <input type="checkbox" name="leido" value="1" {% if libro and libro.leido %}checked{% endif %}>
+    Ya lo leí
+  </label>
+
+  <div class="acciones">
+    <button type="submit" class="boton">{{ 'Guardar cambios' if editando else 'Agregar libro' }}</button>
+    <a class="enlace" href="{{ url_for('index') }}">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

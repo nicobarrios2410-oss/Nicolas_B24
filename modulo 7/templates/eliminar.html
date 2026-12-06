@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block titulo %}Eliminar libro{% endblock %}
+
+{% block contenido %}
+<h1>Eliminar libro</h1>
+
+<section class="confirmacion">
+  <p>Vas a eliminar este libro de tu biblioteca. Esta acción no se puede deshacer.</p>
+  <dl class="detalle">
+    <dt>Título</dt><dd>{{ libro.titulo }}</dd>
+    <dt>Autor</dt><dd>{{ libro.autor }}</dd>
+    {% if libro.anio %}<dt>Año</dt><dd>{{ libro.anio }}</dd>{% endif %}
+    {% if libro.genero %}<dt>Género</dt><dd>{{ libro.genero }}</dd>{% endif %}
+  </dl>
+
+  <form method="post" action="{{ url_for('eliminar', libro_id=libro.id) }}" class="acciones">
+    <button type="submit" class="boton boton--peligro">Eliminar libro</button>
+    <a class="enlace" href="{{ url_for('index') }}">Cancelar</a>
+  </form>
+</section>
+{% endblock %}
