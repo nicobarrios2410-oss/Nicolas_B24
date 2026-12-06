@@ -1,6 +1,0 @@
-# Configuración de conexión a KeyDB
-KEYDB_HOST=localhost
-KEYDB_PORT=6379
-KEYDB_DB=0
-# Dejar vacío si KeyDB no tiene contraseña
-KEYDB_PASSWORD=
