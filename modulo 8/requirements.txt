@@ -1,0 +1,6 @@
+Flask>=3.0
+Flask-Mail>=0.10
+Celery>=5.3
+redis>=5.0
+python-dotenv>=1.0
+gunicorn>=22.0

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi biblioteca</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; }
+    form.add { display: grid; gap: .5rem; margin-bottom: 2rem; }
+    input, button { padding: .5rem; font-size: 1rem; }
+    li { display: flex; justify-content: space-between; align-items: center; padding: .4rem 0; border-bottom: 1px solid #ddd; }
+    .flash { padding: .5rem; margin-bottom: .5rem; border-radius: 4px; background: #eee; }
+    .success { background: #d8f5d8; } .warning { background: #fff2cc; } .error { background: #f8d7da; }
+  </style>
+</head>
+<body>
+  <h1>📚 Mi biblioteca</h1>
+
+  {% for category, message in get_flashed_messages(with_categories=true) %}
+    <div class="flash {{ category }}">{{ message }}</div>
+  {% endfor %}
+
+  <form class="add" method="post" action="{{ url_for('books.add_book') }}">
+    <input name="title" placeholder="Título" required>
+    <input name="author" placeholder="Autor">
+    <input name="email" type="email" placeholder="Tu correo (para la confirmación)" required>
+    <button type="submit">Agregar libro</button>
+  </form>
+
+  <ul>
+    {% for b in books %}
+      <li>
+        <span><b>{{ b.title }}</b>{% if b.author %} – {{ b.author }}{% endif %}</span>
+        <form method="post" action="{{ url_for('books.delete_book', book_id=b.id) }}">
+          <button type="submit">Eliminar</button>
+        </form>
+      </li>
+    {% else %}
+      <li>Aún no hay libros.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>

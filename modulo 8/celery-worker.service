@@ -1,0 +1,13 @@
+[Unit]
+Description=Celery worker - Biblioteca
+After=network.target
+
+[Service]
+User=www-data
+WorkingDirectory=/srv/biblioteca
+EnvironmentFile=/srv/biblioteca/.env
+ExecStart=/srv/biblioteca/venv/bin/celery -A celery_app.celery worker -l info --concurrency=2
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

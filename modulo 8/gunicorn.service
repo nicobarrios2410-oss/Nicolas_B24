@@ -1,0 +1,13 @@
+[Unit]
+Description=Gunicorn - Biblioteca
+After=network.target
+
+[Service]
+User=www-data
+WorkingDirectory=/srv/biblioteca
+EnvironmentFile=/srv/biblioteca/.env
+ExecStart=/srv/biblioteca/venv/bin/gunicorn -w 3 -b 127.0.0.1:8000 wsgi:app
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
