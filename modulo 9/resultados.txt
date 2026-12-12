@@ -1,0 +1,103 @@
+Pokémon analizados: 1025
+
+1a) Pokémon de tipo fuego en Kanto
+   Total: 12
+   charmander, charmeleon, charizard, vulpix, ninetales, growlithe, arcanine, ponyta, rapidash, magmar, flareon, moltres
+
+1b) Pokémon de tipo agua con altura mayor a 10 (decímetros, es decir > 1 m)
+   Total: 73
+   - wailord (altura 145)
+   - dondozo (altura 120)
+   - gyarados (altura 65)
+   - milotic (altura 62)
+   - kyogre (altura 45)
+   - palkia (altura 42)
+   - walking-wake (altura 35)
+   - basculegion (altura 30)
+   - lapras (altura 25)
+   - veluza (altura 25)
+   - feraligatr (altura 23)
+   - dracovish (altura 23)
+   - jellicent (altura 22)
+   - mantine (altura 21)
+   - slowking (altura 20)
+   - suicune (altura 20)
+   - wailmer (altura 20)
+   - golisopod (altura 20)
+   - arctovish (altura 20)
+   - inteleon (altura 19)
+   - kingdra (altura 18)
+   - sharpedo (altura 18)
+   - gorebyss (altura 18)
+   - primarina (altura 18)
+   - araquanid (altura 18)
+   - quaquaval (altura 18)
+   - golduck (altura 17)
+   - dewgong (altura 17)
+   - huntail (altura 17)
+   - empoleon (altura 17)
+   - volcanion (altura 17)
+   - blastoise (altura 16)
+   - tentacruel (altura 16)
+   - slowbro (altura 16)
+   - cloyster (altura 15)
+   - swampert (altura 15)
+   - ludicolo (altura 15)
+   - samurott (altura 15)
+   - seismitoad (altura 15)
+   - greninja (altura 15)
+   - quagsire (altura 14)
+   - walrein (altura 14)
+   - keldeo (altura 14)
+   - poliwrath (altura 13)
+   - kingler (altura 13)
+   - seaking (altura 13)
+   - kabutops (altura 13)
+   - swanna (altura 13)
+   - barbaracle (altura 13)
+   - clawitzer (altura 13)
+   - tapu-fini (altura 13)
+   - barraskewda (altura 13)
+   - finizen (altura 13)
+   - palafin (altura 13)
+   - slowpoke (altura 12)
+   - seadra (altura 12)
+   - lanturn (altura 12)
+   - lombre (altura 12)
+   - pelipper (altura 12)
+   - lumineon (altura 12)
+   - carracosta (altura 12)
+   - frillish (altura 12)
+   - alomomola (altura 12)
+   - quaxwell (altura 12)
+   - wiglett (altura 12)
+   - wugtrio (altura 12)
+   - seel (altura 11)
+   - starmie (altura 11)
+   - croconaw (altura 11)
+   - politoed (altura 11)
+   - crawdaunt (altura 11)
+   - sealeo (altura 11)
+   - floatzel (altura 11)
+
+2a) Cadena evolutiva de charmander
+   charmander -> charmeleon (nivel 16) -> charizard (nivel 36)
+
+2b) Pokémon de tipo eléctrico sin evoluciones
+   Total: 25
+   zapdos, raikou, plusle, minun, pachirisu, rotom, emolga, stunfisk, thundurus, zekrom, dedenne, togedemaru, tapu-koko, xurkitree, zeraora, pincurchin, morpeko, dracozolt, arctozolt, regieleki, sandy-shocks, iron-hands, iron-thorns, miraidon, raging-bolt
+
+3a) Mayor ataque base en Johto
+   tyranitar (ataque base 134)
+
+3b) Mayor velocidad entre los no legendarios (ni singulares)
+   ninjask (velocidad base 160)
+
+4a) Hábitat más común entre los Pokémon de tipo planta
+   grassland: 17
+   forest: 17
+   waters-edge: 3
+   (Pokémon planta sin hábitat registrado en la API: 86 de 127)
+
+4b) Pokémon con el menor peso registrado
+   gastly, haunter, flabebe, cosmog, kartana (peso 1 hg = 0.1 kg)
