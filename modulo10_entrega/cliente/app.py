@@ -1,0 +1,20 @@
+import logging
+
+from flask import Flask
+
+from config import Config
+from extensions import celery_init_app, mail
+
+
+def create_app(config_class=Config) -> Flask:
+    app = Flask(__name__)
+    app.config.from_object(config_class)
+    logging.basicConfig(level=logging.INFO)
+
+    mail.init_app(app)
+    celery_init_app(app)
+
+    from routes import bp
+    app.register_blueprint(bp)
+
+    return app

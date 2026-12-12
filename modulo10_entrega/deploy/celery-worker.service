@@ -1,0 +1,13 @@
+[Unit]
+Description=Celery worker - Biblioteca (solo si EMAILS_ENABLED=True)
+After=network.target
+
+[Service]
+User=www-data
+WorkingDirectory=/srv/biblioteca/cliente
+EnvironmentFile=/srv/biblioteca/cliente/.env
+ExecStart=/srv/biblioteca/cliente/venv/bin/celery -A celery_app.celery worker -l info --concurrency=2
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

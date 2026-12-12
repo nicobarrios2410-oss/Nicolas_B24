@@ -1,0 +1,13 @@
+[Unit]
+Description=Gunicorn - API REST Biblioteca
+After=network.target
+
+[Service]
+User=www-data
+WorkingDirectory=/srv/biblioteca/api
+EnvironmentFile=/srv/biblioteca/api/.env
+ExecStart=/srv/biblioteca/api/venv/bin/gunicorn -w 3 -b 127.0.0.1:8001 wsgi:app
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

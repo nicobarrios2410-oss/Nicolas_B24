@@ -1,0 +1,12 @@
+services:
+  keydb:
+    image: eqalpha/keydb:latest
+    container_name: keydb
+    ports:
+      - "6379:6379"
+    command: keydb-server --appendonly yes
+    volumes:
+      - keydb_data:/data
+    restart: unless-stopped
+volumes:
+  keydb_data:

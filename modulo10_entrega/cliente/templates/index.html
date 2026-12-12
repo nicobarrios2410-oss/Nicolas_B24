@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi biblioteca</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 680px; margin: 2rem auto; padding: 0 1rem; }
+    form.add { display: grid; gap: .5rem; margin-bottom: 2rem; }
+    input, button { padding: .5rem; font-size: 1rem; }
+    li { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .4rem 0; border-bottom: 1px solid #ddd; }
+    .acciones { display: flex; gap: .4rem; align-items: center; }
+    .flash { padding: .5rem; margin-bottom: .5rem; border-radius: 4px; background: #eee; }
+    .success { background: #d8f5d8; } .warning { background: #fff2cc; } .error { background: #f8d7da; }
+    a.boton { padding: .5rem; border: 1px solid #888; border-radius: 3px; text-decoration: none; color: inherit; font-size: 1rem; }
+  </style>
+</head>
+<body>
+  <h1>📚 Mi biblioteca</h1>
+
+  {% for category, message in messages %}
+    <div class="flash {{ category }}">{{ message }}</div>
+  {% endfor %}
+
+  <form class="add" method="post" action="{{ url_for('books.add_book') }}">
+    <input name="title" placeholder="Título" required>
+    <input name="author" placeholder="Autor">
+    <input name="email" type="email" placeholder="Tu correo (opcional, para la confirmación)">
+    <button type="submit">Agregar libro</button>
+  </form>
+
+  <ul>
+    {% for b in books %}
+      <li>
+        <span><b>{{ b.title }}</b>{% if b.author %} – {{ b.author }}{% endif %}</span>
+        <span class="acciones">
+          <a class="boton" href="{{ url_for('books.edit_form', book_id=b.id) }}">Editar</a>
+          <form method="post" action="{{ url_for('books.remove_book', book_id=b.id) }}">
+            <button type="submit">Eliminar</button>
+          </form>
+        </span>
+      </li>
+    {% else %}
+      <li>Aún no hay libros.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
